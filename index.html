@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Generador de Boletos para Conferencias</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <!-- Formulario -->
+    <section class="form-section" id="formSection">
+      <div class="form-container">
+        <div class="form-header">
+          <h1 class="form-title">¡Tu Viaje a Coding Conf 2025 Comienza Aquí!</h1>
+          <p class="form-subtitle">Asegura tu lugar en la conferencia de programación más grande del próximo año.</p>
+        </div>
+
+        <form class="ticket-form" id="ticketForm" novalidate>
+          <!-- Campo de Avatar -->
+          <div class="form-group">
+            <label for="avatar" class="form-label">Subir Avatar</label>
+            <div class="avatar-upload" id="avatarUpload">
+              <div class="avatar-preview" id="avatarPreview">
+                <img src="./assets/images/icon-upload.svg" alt="Icono de subida" class="upload-icon">
+                <p class="upload-text">Arrastra y suelta o haz clic para subir</p>
+                <p class="upload-hint">Sube tu foto (JPG o PNG, tamaño máximo: 500KB).</p>
+              </div>
+              <input type="file" id="avatar" name="avatar" accept="image/jpeg,image/png" class="avatar-input" aria-describedby="avatarError">
+              <div class="error-message" id="avatarError" role="alert"></div>
+            </div>
+          </div>
+
+          <!-- Campo de Nombre Completo -->
+          <div class="form-group">
+            <label for="fullName" class="form-label">Nombre Completo</label>
+            <input type="text" id="fullName" name="fullName" class="form-input" required aria-describedby="fullNameError">
+            <div class="error-message" id="fullNameError" role="alert"></div>
+          </div>
+
+          <!-- Campo de Email -->
+          <div class="form-group">
+            <label for="email" class="form-label">Dirección de Email</label>
+            <input type="email" id="email" name="email" class="form-input" placeholder="ejemplo@email.com" required aria-describedby="emailError">
+            <div class="error-message" id="emailError" role="alert"></div>
+          </div>
+
+          <!-- Campo de Usuario de GitHub -->
+          <div class="form-group">
+            <label for="githubUsername" class="form-label">Usuario de GitHub</label>
+            <div class="input-with-icon">
+              <img src="./assets/images/icon-github.svg" alt="Icono de GitHub" class="input-icon">
+              <input type="text" id="githubUsername" name="githubUsername" class="form-input" placeholder="@tuusuario" required aria-describedby="githubError">
+            </div>
+            <div class="error-message" id="githubError" role="alert"></div>
+          </div>
+
+          <!-- Botón de Envío -->
+          <button type="submit" class="submit-btn" id="submitBtn">
+            Generar Mi Boleto
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Ticket Generado -->
+    <section class="ticket-section hidden" id="ticketSection">
+      <div class="ticket-container">
+        <div class="ticket-header">
+          <h2 class="ticket-title">¡Felicitaciones, <span id="ticketName"></span>! Tu boleto está listo.</h2>
+          <p class="ticket-subtitle">Hemos enviado tu boleto por email a <span id="ticketEmail"></span> y enviaremos actualizaciones antes del evento.</p>
+        </div>
+
+        <div class="ticket-card">
+          <div class="ticket-pattern">
+            <img src="./assets/images/pattern-ticket.svg" alt="Patrón del boleto" class="ticket-pattern-img">
+          </div>
+          
+          <div class="ticket-content">
+            <div class="ticket-logo">
+              <img src="./assets/images/logo-mark.svg" alt="Logo de Coding Conf" class="logo-img">
+            </div>
+            
+            <div class="ticket-info">
+              <h3 class="event-name">Coding Conf</h3>
+              <p class="event-details">31 de Enero, 2025 / México, D.F.</p>
+            </div>
+
+            <div class="ticket-avatar">
+              <img id="ticketAvatar" src="./assets/images/image-avatar.jpg" alt="Avatar del usuario" class="avatar-img">
+            </div>
+
+            <div class="ticket-user-info">
+              <p class="user-name" id="ticketUserName"></p>
+              <p class="user-github" id="ticketUserGithub"></p>
+            </div>
+          </div>
+        </div>
+
+        <button class="back-btn" id="backBtn">
+          Generar Otro Boleto
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

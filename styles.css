@@ -1,0 +1,651 @@
+/* Importar fuentes */
+@import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;700;800&display=swap');
+
+/* Variables CSS */
+:root {
+  /* Colores */
+  --neutral-0: hsl(0, 0%, 100%);
+  --neutral-300: hsl(252, 6%, 83%);
+  --neutral-500: hsl(245, 15%, 58%);
+  --neutral-700: hsl(245, 19%, 35%);
+  --neutral-900: hsl(248, 70%, 10%);
+  
+  --orange-500: hsl(7, 88%, 67%);
+  --orange-700: hsl(7, 71%, 60%);
+  
+  /* Gradientes */
+  --gradient-text: linear-gradient(135deg, hsl(7, 86%, 67%) 0%, hsl(0, 0%, 100%) 100%);
+  
+  /* Tipografía */
+  --font-family: 'Inconsolata', monospace;
+  --font-size-label: 20px;
+  
+  /* Espaciado */
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 32px;
+  --spacing-xl: 48px;
+  
+  /* Bordes */
+  --border-radius: 8px;
+  --border-radius-lg: 16px;
+  
+  /* Sombras */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Reset y estilos base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-label);
+  line-height: 1.5;
+  color: var(--neutral-900);
+  background: var(--neutral-0);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Contenedor principal */
+.container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-lg);
+  background-image: url('./assets/images/background-desktop.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+/* Sección del formulario */
+.form-section {
+  width: 100%;
+  max-width: 600px;
+  background: var(--neutral-0);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  position: relative;
+}
+
+.form-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-text);
+}
+
+.form-container {
+  padding: var(--spacing-xl);
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.form-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: var(--spacing-md);
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+
+.form-subtitle {
+  font-size: 1.125rem;
+  color: var(--neutral-500);
+  font-weight: 400;
+}
+
+/* Formulario */
+.ticket-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.form-label {
+  font-size: var(--font-size-label);
+  font-weight: 700;
+  color: var(--neutral-900);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.form-label::after {
+  content: '*';
+  color: var(--orange-500);
+  font-weight: 800;
+}
+
+/* Campo de avatar */
+.avatar-upload {
+  position: relative;
+  border: 2px dashed var(--neutral-300);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-xl);
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  background: var(--neutral-0);
+}
+
+.avatar-upload:hover {
+  border-color: var(--orange-500);
+  background: hsl(7, 88%, 67%, 0.05);
+}
+
+.avatar-upload:focus-within {
+  border-color: var(--orange-500);
+  box-shadow: 0 0 0 3px hsl(7, 88%, 67%, 0.2);
+  outline: none;
+}
+
+.avatar-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.upload-icon {
+  width: 48px;
+  height: 48px;
+  opacity: 0.6;
+}
+
+.upload-text {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--neutral-700);
+}
+
+.upload-hint {
+  font-size: 0.875rem;
+  color: var(--neutral-500);
+}
+
+.avatar-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.avatar-preview.has-image {
+  display: none;
+}
+
+.avatar-preview-image {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--orange-500);
+}
+
+.remove-avatar-btn {
+  background: var(--orange-500);
+  color: var(--neutral-0);
+  border: none;
+  border-radius: var(--border-radius);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: var(--spacing-xs);
+}
+
+.remove-avatar-btn:hover {
+  background: var(--orange-700);
+  transform: translateY(-1px);
+}
+
+.remove-avatar-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px hsl(7, 88%, 67%, 0.3);
+}
+
+.avatar-upload.drag-over {
+  border-color: var(--orange-500);
+  background: hsl(7, 88%, 67%, 0.1);
+  transform: scale(1.02);
+}
+
+/* Campos de entrada */
+.form-input {
+  padding: var(--spacing-md);
+  border: 2px solid var(--neutral-300);
+  border-radius: var(--border-radius);
+  font-family: var(--font-family);
+  font-size: var(--font-size-label);
+  font-weight: 400;
+  color: var(--neutral-900);
+  background: var(--neutral-0);
+  transition: all 0.3s ease;
+}
+
+.form-input::placeholder {
+  color: var(--neutral-500);
+}
+
+.form-input:hover {
+  border-color: var(--neutral-500);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--orange-500);
+  box-shadow: 0 0 0 3px hsl(7, 88%, 67%, 0.2);
+}
+
+.form-input.error {
+  border-color: var(--orange-500);
+}
+
+/* Campo con icono */
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: var(--spacing-md);
+  width: 20px;
+  height: 20px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.input-with-icon .form-input {
+  padding-left: calc(var(--spacing-md) + 28px);
+}
+
+/* Mensajes de error */
+.error-message {
+  font-size: 0.875rem;
+  color: var(--orange-500);
+  font-weight: 500;
+  min-height: 20px;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.error-message::before {
+  content: '⚠';
+  font-size: 1rem;
+}
+
+/* Botón de envío */
+.submit-btn {
+  background: var(--gradient-text);
+  color: var(--neutral-0);
+  border: none;
+  border-radius: var(--border-radius);
+  padding: var(--spacing-md) var(--spacing-xl);
+  font-family: var(--font-family);
+  font-size: var(--font-size-label);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: var(--spacing-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.submit-btn:hover::before {
+  left: 100%;
+}
+
+.submit-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px hsl(7, 88%, 67%, 0.3);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Sección del ticket */
+.ticket-section {
+  width: 100%;
+  max-width: 800px;
+  background: var(--neutral-0);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  position: relative;
+}
+
+.ticket-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-text);
+}
+
+.ticket-container {
+  padding: var(--spacing-xl);
+}
+
+.ticket-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.ticket-title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: var(--spacing-md);
+  color: var(--neutral-900);
+  line-height: 1.2;
+}
+
+.ticket-subtitle {
+  font-size: 1.125rem;
+  color: var(--neutral-500);
+  font-weight: 400;
+}
+
+/* Tarjeta del ticket */
+.ticket-card {
+  background: var(--neutral-0);
+  border: 2px solid var(--neutral-300);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-xl);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: var(--spacing-xl);
+}
+
+.ticket-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.ticket-pattern-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ticket-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto auto;
+  gap: var(--spacing-lg);
+  align-items: center;
+}
+
+.ticket-logo {
+  grid-row: 1 / 3;
+}
+
+.logo-img {
+  width: 48px;
+  height: 48px;
+}
+
+.ticket-info {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.event-name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--neutral-900);
+  margin-bottom: var(--spacing-xs);
+}
+
+.event-details {
+  font-size: 1rem;
+  color: var(--neutral-500);
+  font-weight: 400;
+}
+
+.ticket-avatar {
+  grid-column: 3;
+  grid-row: 1 / 3;
+}
+
+.avatar-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--orange-500);
+}
+
+.ticket-user-info {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.user-name {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--neutral-900);
+  margin-bottom: var(--spacing-xs);
+}
+
+.user-github {
+  font-size: 1rem;
+  color: var(--neutral-500);
+  font-weight: 400;
+}
+
+/* Botón de regreso */
+.back-btn {
+  background: var(--neutral-900);
+  color: var(--neutral-0);
+  border: none;
+  border-radius: var(--border-radius);
+  padding: var(--spacing-md) var(--spacing-xl);
+  font-family: var(--font-family);
+  font-size: var(--font-size-label);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.back-btn:hover {
+  background: var(--neutral-700);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.back-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px hsl(248, 70%, 10%, 0.3);
+}
+
+.back-btn:active {
+  transform: translateY(0);
+}
+
+/* Utilidades */
+.hidden {
+  display: none !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: var(--spacing-md);
+    background-image: url('./assets/images/background-mobile.png');
+  }
+  
+  .form-container,
+  .ticket-container {
+    padding: var(--spacing-lg);
+  }
+  
+  .form-title {
+    font-size: 2rem;
+  }
+  
+  .ticket-title {
+    font-size: 1.5rem;
+  }
+  
+  .ticket-content {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+    text-align: center;
+    gap: var(--spacing-md);
+  }
+  
+  .ticket-logo {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+  }
+  
+  .ticket-info {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  
+  .ticket-avatar {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: center;
+  }
+  
+  .ticket-user-info {
+    grid-column: 1;
+    grid-row: 4;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: var(--spacing-sm);
+  }
+  
+  .form-container,
+  .ticket-container {
+    padding: var(--spacing-md);
+  }
+  
+  .form-title {
+    font-size: 1.75rem;
+  }
+  
+  .avatar-upload {
+    padding: var(--spacing-lg);
+  }
+  
+  .upload-text {
+    font-size: 1rem;
+  }
+  
+  .upload-hint {
+    font-size: 0.8rem;
+  }
+}
+
+/* Estados de accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus visible para mejor accesibilidad */
+.form-input:focus-visible,
+.submit-btn:focus-visible,
+.back-btn:focus-visible,
+.avatar-upload:focus-visible {
+  outline: 2px solid var(--orange-500);
+  outline-offset: 2px;
+}
+
+/* Estilos para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
